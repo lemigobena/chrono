@@ -1,0 +1,103 @@
+:root {
+    --bg: #000000;
+    --text: #ffffff;
+    --accent: #10b981;
+    --accent-red: #ef4444;
+    --gray: #1f2937;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chrono-container {
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+}
+
+.timer-display {
+    font-size: 4.5rem;
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 3rem;
+    letter-spacing: -2px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+button {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--gray);
+    color: white;
+}
+
+button:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#startStopBtn {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--accent);
+}
+
+#startStopBtn.running {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--accent-red);
+}
+
+#lapList {
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    border-top: 1px solid var(--gray);
+    padding-top: 1rem;
+}
+
+.lap-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 1rem;
+    color: #94a3b8;
+}
+
+.lap-item span:last-child {
+    color: white;
+    font-variant-numeric: tabular-nums;
+}
